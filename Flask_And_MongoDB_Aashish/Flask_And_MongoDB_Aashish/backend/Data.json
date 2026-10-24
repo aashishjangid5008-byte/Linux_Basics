@@ -1,0 +1,27 @@
+[
+          {
+                    "id": 1,
+                    "name": "Aashish",
+                    "semester" : "5th"
+          },
+          {
+                    "id": 2,
+                    "name": "Darshit",
+                    "semester" : "6th"  
+          },
+          {
+                    "id": 3,
+                    "name": "Priya",
+                    "semester" : "5th"  
+          },
+          {
+                    "id": 4,
+                    "name": "Yash",
+                    "semester" : "6th"  
+          },
+          {
+                    "id": 5,
+                    "name": "Anna",
+                    "semester" : "6th"  
+          }
+]

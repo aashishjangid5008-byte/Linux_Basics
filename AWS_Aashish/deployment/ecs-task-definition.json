@@ -1,0 +1,32 @@
+{
+  "family": "aws-aashish-fullstack",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "flask-backend",
+      "image": "<AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/flask-backend:latest",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 5000, "hostPort": 5000, "protocol": "tcp" }
+      ]
+    },
+    {
+      "name": "express-frontend",
+      "image": "<AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/express-frontend:latest",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 3000, "hostPort": 3000, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "BACKEND_URL", "value": "http://localhost:5000" }
+      ],
+      "dependsOn": [
+        { "containerName": "flask-backend", "condition": "START" }
+      ]
+    }
+  ]
+}

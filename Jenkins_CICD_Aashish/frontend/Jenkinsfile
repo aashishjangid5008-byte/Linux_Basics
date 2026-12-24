@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+
+    environment {
+        BACKEND_URL = 'http://localhost:5000'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/aashishjangid5008-byte/Linux_Basics.git'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                dir('Jenkins_CICD_Aashish/frontend') {
+                    sh 'npm install'
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                dir('Jenkins_CICD_Aashish/frontend') {
+                    sh 'node -c server.js'
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                dir('Jenkins_CICD_Aashish/frontend') {
+                    sh 'pm2 restart express-frontend || pm2 start server.js --name express-frontend'
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/aashishjangid5008-byte/Linux_Basics.git'
+            }
+        }
+        stage('Install Dependencies') {
+            steps {
+                dir('Jenkins_CICD_Aashish/backend') {
+                    sh 'python3 -m venv venv || true'
+                    sh '. venv/bin/activate && pip install -r requirements.txt'
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                dir('Jenkins_CICD_Aashish/backend') {
+                    sh '. venv/bin/activate && python3 -m py_compile app.py'
+                }
+            }
+        }
+        stage('Deploy') {
+            steps {
+                dir('Jenkins_CICD_Aashish/backend') {
+                    sh 'pm2 restart flask-backend || pm2 start "venv/bin/gunicorn --bind 0.0.0.0:5000 app:app" --name flask-backend'
+                }
+            }
+        }
+    }
+}
